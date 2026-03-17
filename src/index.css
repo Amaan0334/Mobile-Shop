@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,7 +13,7 @@
   }
 
   body {
-    @apply bg-primary text-gray-100 antialiased overflow-x-hidden selection:bg-accent selection:text-white;
+    @apply font-sans bg-primary text-gray-100 antialiased overflow-x-hidden selection:bg-accent selection:text-white bg-fixed;
   }
 }
 
@@ -20,7 +22,7 @@
     @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl;
   }
   .glass-dark {
-    @apply bg-secondary/40 backdrop-blur-2xl border border-white/5 shadow-2xl;
+    @apply bg-secondary/40 backdrop-blur-xl border border-white/5 shadow-2xl;
   }
   .glass-card {
     @apply bg-secondary/80 backdrop-blur-md border border-white/10 rounded-2xl shadow-lg transition-all duration-300;
@@ -30,5 +32,8 @@
   }
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-yellow-300;
+  }
+  .bg-blob {
+    @apply absolute rounded-full filter blur-3xl opacity-20 bg-gradient-to-r;
   }
 }

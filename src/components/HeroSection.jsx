@@ -54,7 +54,7 @@ export default function HeroSection() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-accent hover:bg-yellow-500 text-primary font-bold rounded-xl shadow-lg shadow-accent/20 transition-all flex items-center gap-2"
+                  className="px-8 py-4 bg-accent hover:bg-yellow-400 text-primary font-bold rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.6)] hover:shadow-[0_0_30px_rgba(245,158,11,0.9)] transition-all flex items-center gap-2"
                 >
                   View Mobiles <FiArrowRight />
                 </motion.button>
@@ -63,7 +63,7 @@ export default function HeroSection() {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 glass hover:bg-white/10 text-white font-bold rounded-xl transition-all"
+                  className="px-8 py-4 glass hover:bg-white/10 text-white font-bold rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] transition-all"
                 >
                   Contact Us
                 </motion.button>

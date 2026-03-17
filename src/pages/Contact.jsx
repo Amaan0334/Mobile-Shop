@@ -101,28 +101,29 @@ export default function Contact() {
             </div>
 
             {/* Form */}
-            <div className="glass p-8 rounded-2xl">
+            <div className="glass p-8 rounded-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-[80px] -z-10 mix-blend-screen" />
               <h3 className="text-2xl font-bold mb-6">Send us a message</h3>
               <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-400 mb-1">Your Name</label>
-                    <input type="text" className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-white" placeholder="John Doe" />
+                    <input type="text" className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent focus:bg-white/10 text-white transition-all shadow-inner" placeholder="John Doe" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-400 mb-1">Email Address</label>
-                    <input type="email" className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-white" placeholder="jerryhere2002s@gmail.com" />
+                    <input type="email" className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent focus:bg-white/10 text-white transition-all shadow-inner" placeholder="jerryhere2002s@gmail.com" />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-400 mb-1">Subject</label>
-                  <input type="text" className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-white" placeholder="Inquiry about iPhone 15" />
+                  <input type="text" className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent focus:bg-white/10 text-white transition-all shadow-inner" placeholder="Inquiry about iPhone 15" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-400 mb-1">Message</label>
-                  <textarea rows="4" className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent text-white resize-none" placeholder="How can we help you?"></textarea>
+                  <textarea rows="4" className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-1 focus:ring-accent focus:bg-white/10 text-white resize-none transition-all shadow-inner" placeholder="How can we help you?"></textarea>
                 </div>
-                <button type="submit" className="w-full py-4 bg-accent hover:bg-yellow-500 text-primary font-bold rounded-xl transition-all shadow-lg shadow-accent/20">
+                <button type="submit" className="w-full py-4 bg-accent hover:bg-yellow-400 text-primary font-bold rounded-xl transition-all shadow-[0_0_15px_rgba(245,158,11,0.4)] hover:shadow-[0_0_25px_rgba(245,158,11,0.8)]">
                   Send Message
                 </button>
               </form>

@@ -186,17 +186,17 @@ export default function ProductDetails() {
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-white/10">
               <a 
-                href="https://wa.me/923470564580?text=I'm%20interested%20in%20buying%20the%20iPhone%2015%20Pro%20Max."
+                href="https://wa.me/923470564580?text=I'm%20interested%20in%20buying%20this%20device."
                 target="_blank" rel="noreferrer"
-                className="flex-1 px-6 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl shadow-lg shadow-green-500/20 transition-all flex items-center justify-center gap-2"
+                className="flex-1 px-6 py-4 bg-green-500 hover:bg-green-400 text-white font-bold rounded-xl shadow-[0_0_15px_rgba(34,197,94,0.4)] hover:shadow-[0_0_25px_rgba(34,197,94,0.8)] transition-all flex items-center justify-center gap-2 group"
               >
-                <FiMessageCircle className="w-5 h-5" /> WhatsApp Inquiry
+                <FiMessageCircle className="w-5 h-5 group-hover:scale-110 transition-transform" /> WhatsApp Inquiry
               </a>
               <a 
                 href="tel:+923470564580"
-                className="flex-1 px-6 py-4 glass hover:bg-white/10 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2"
+                className="flex-1 px-6 py-4 glass hover:bg-white/10 text-white font-bold rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all flex items-center justify-center gap-2 group"
               >
-                <FiPhoneCall className="w-5 h-5" /> Call Shop
+                <FiPhoneCall className="w-5 h-5 group-hover:scale-110 transition-transform" /> Call Shop
               </a>
             </div>
 

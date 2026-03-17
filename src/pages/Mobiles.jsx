@@ -1,49 +1,68 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 import { FiFilter, FiX } from 'react-icons/fi';
+import { allMobiles, brands } from '../data/products';
 
-const allMobiles = [
-  { id: 1, name: 'iPhone 15 Pro Max', brand: 'Apple', specs: 'A17 Pro, 8GB RAM, 256GB', image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=600&auto=format&fit=crop' },
-  { id: 2, name: 'Samsung S24 Ultra', brand: 'Samsung', specs: 'Snapdragon 8 Gen 3, 12GB RAM, 512GB', image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=600&auto=format&fit=crop' },
-  { id: 3, name: 'Google Pixel 8 Pro', brand: 'Google Pixel', specs: 'Tensor G3, 12GB RAM, 128GB', image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=600&auto=format&fit=crop' },
-  { id: 4, name: 'Xiaomi 14 Ultra', brand: 'Xiaomi', specs: 'Snapdragon 8 Gen 3, 16GB RAM', image: 'https://images.unsplash.com/photo-1592840062788-b7eb478b0f94?q=80&w=600&auto=format&fit=crop' },
-  { id: 5, name: 'Huawei P60 Pro', brand: 'Huawei', specs: 'Snapdragon 8+ Gen 1, 8GB RAM', image: 'https://images.unsplash.com/photo-1628126235206-5260b9ea6441?q=80&w=600&auto=format&fit=crop' },
-  { id: 6, name: 'Honor Magic 6 Pro', brand: 'Honor', specs: 'Snapdragon 8 Gen 3, 12GB RAM', image: 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?q=80&w=600&auto=format&fit=crop' },
-  { id: 7, name: 'Vivo X100 Pro', brand: 'Vivo', specs: 'Dimensity 9300, 16GB RAM', image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600&auto=format&fit=crop' },
-  { id: 8, name: 'OnePlus 12', brand: 'OnePlus', specs: 'Snapdragon 8 Gen 3, 16GB RAM', image: 'https://images.unsplash.com/photo-1678911820864-e2c567c655d7?q=80&w=600&auto=format&fit=crop' },
-  { id: 9, name: 'Oppo Find X7 Ultra', brand: 'Oppo', specs: 'Snapdragon 8 Gen 3, 16GB RAM', image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?q=80&w=600&auto=format&fit=crop' },
-  { id: 10, name: 'RedMagic 9 Pro', brand: 'RedMagic', specs: 'Snapdragon 8 Gen 3, 16GB RAM', image: 'https://images.unsplash.com/photo-1533228100845-08145b01de14?q=80&w=600&auto=format&fit=crop' },
-  { id: 11, name: 'Realme GT 5 Pro', brand: 'Realme', specs: 'Snapdragon 8 Gen 3, 16GB RAM', image: 'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?q=80&w=600&auto=format&fit=crop' },
-  { id: 12, name: 'Infinix Zero 30', brand: 'Infinix', specs: 'Dimensity 8020, 12GB RAM', image: 'https://images.unsplash.com/photo-1585060544812-6b45742d762f?q=80&w=600&auto=format&fit=crop' },
-  { id: 13, name: 'Tecno Phantom V Fold', brand: 'Tecno', specs: 'Dimensity 9000+, 12GB RAM', image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbcb?q=80&w=600&auto=format&fit=crop' }
+const storageOptions = ['All', '128GB', '256GB', '512GB', '1TB'];
+const priceRanges = [
+  { label: 'All', min: 0, max: Infinity },
+  { label: 'Under Rs100,000', min: 0, max: 100000 },
+  { label: 'Rs100,000 - Rs200,000', min: 100000, max: 200000 },
+  { label: 'Rs200,000 - Rs300,000', min: 200000, max: 300000 },
+  { label: 'Above Rs300,000', min: 300000, max: Infinity }
 ];
-
-const brands = ['All', 'Apple', 'Samsung', 'Google Pixel', 'Xiaomi', 'Huawei', 'Honor', 'Vivo', 'OnePlus', 'Oppo', 'RedMagic', 'Realme', 'Infinix', 'Tecno'];
 
 export default function Mobiles() {
   const [activeBrand, setActiveBrand] = useState('All');
   const [search, setSearch] = useState('');
+  const [activeStorage, setActiveStorage] = useState('All');
+  const [activePriceRange, setActivePriceRange] = useState(priceRanges[0]);
   const [showFilters, setShowFilters] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    // Check for brand query parameter
+    const params = new URLSearchParams(location.search);
+    const brandParam = params.get('brand');
+    if (brandParam && brands.includes(brandParam)) {
+      setActiveBrand(brandParam);
+    }
+  }, [location]);
 
   const filteredMobiles = allMobiles.filter(phone => {
     const matchesBrand = activeBrand === 'All' || phone.brand === activeBrand;
     const matchesSearch = phone.name.toLowerCase().includes(search.toLowerCase());
-    return matchesBrand && matchesSearch;
+    const matchesStorage = activeStorage === 'All' || phone.storage === activeStorage;
+    const matchesPrice = phone.price >= activePriceRange.min && phone.price <= activePriceRange.max;
+    
+    return matchesBrand && matchesSearch && matchesStorage && matchesPrice;
   });
 
+  const clearFilters = () => {
+    setSearch('');
+    setActiveBrand('All');
+    setActiveStorage('All');
+    setActivePriceRange(priceRanges[0]);
+  };
+
   return (
-    <div className="pt-28 pb-20 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-28 pb-20 min-h-screen relative">
+      {/* Background Decor */}
+      <div className="bg-blob bg-blue-500/10 w-96 h-96 top-40 right-10" />
+      <div className="bg-blob bg-accent/10 w-96 h-96 bottom-40 left-10" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header & Mobile Filter Toggle */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
-          <div>
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">All Mobiles</h1>
             <p className="text-gray-400">Find the perfect device for your needs</p>
-          </div>
+          </motion.div>
           <button 
-            className="md:hidden flex items-center gap-2 glass px-4 py-2 rounded-lg text-sm"
+            className="md:hidden flex items-center gap-2 glass px-4 py-2 rounded-lg text-sm hover:bg-white/10 transition-colors"
             onClick={() => setShowFilters(!showFilters)}
           >
             <FiFilter /> Filters
@@ -62,29 +81,33 @@ export default function Mobiles() {
               >
                 <div className="flex justify-between items-center md:hidden mb-4">
                   <h3 className="font-bold">Filters</h3>
-                  <button onClick={() => setShowFilters(false)}><FiX /></button>
+                  <button onClick={() => setShowFilters(false)} className="text-gray-400 hover:text-white p-2">
+                    <FiX className="text-xl" />
+                  </button>
                 </div>
 
+                {/* Search Filter */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-white">Search</h3>
+                  <h3 className="text-lg font-semibold mb-3 text-white">Search</h3>
                   <input 
                     type="text" 
-                    placeholder="Search..."
+                    placeholder="Search model..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:ring-1 focus:ring-accent outline-none text-white placeholder-gray-500"
+                    className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none text-white placeholder-gray-500 transition-all"
                   />
                 </div>
 
+                {/* Brands Filter */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4 text-white">Brands</h3>
-                  <div className="flex flex-col gap-2">
+                  <h3 className="text-lg font-semibold mb-3 text-white">Brands</h3>
+                  <div className="flex flex-col gap-1 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
                     {brands.map(brand => (
                       <button
                         key={brand}
                         onClick={() => setActiveBrand(brand)}
-                        className={`text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                          activeBrand === brand ? 'bg-accent/20 text-accent font-medium' : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                        className={`text-left px-3 py-2 rounded-lg text-sm transition-all ${
+                          activeBrand === brand ? 'bg-accent/20 text-accent font-medium shadow-[0_0_10px_rgba(245,158,11,0.2)]' : 'text-gray-400 hover:bg-white/5 hover:text-white'
                         }`}
                       >
                         {brand}
@@ -92,6 +115,49 @@ export default function Mobiles() {
                     ))}
                   </div>
                 </div>
+
+                {/* Storage Filter */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-3 text-white">Storage</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {storageOptions.map(storage => (
+                      <button
+                        key={storage}
+                        onClick={() => setActiveStorage(storage)}
+                        className={`px-3 py-1.5 rounded-lg text-sm transition-all border ${
+                          activeStorage === storage ? 'border-accent text-accent bg-accent/10 shadow-[0_0_10px_rgba(245,158,11,0.2)]' : 'border-white/10 text-gray-400 hover:border-white/30 hover:text-white bg-black/20'
+                        }`}
+                      >
+                        {storage}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Price Filter */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-3 text-white">Price Range</h3>
+                  <div className="flex flex-col gap-1">
+                    {priceRanges.map(range => (
+                      <button
+                        key={range.label}
+                        onClick={() => setActivePriceRange(range)}
+                        className={`text-left px-3 py-2 rounded-lg text-sm transition-all ${
+                          activePriceRange.label === range.label ? 'bg-accent/20 text-accent font-medium shadow-[0_0_10px_rgba(245,158,11,0.2)]' : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                        }`}
+                      >
+                        {range.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  onClick={clearFilters}
+                  className="w-full py-2 mt-4 text-sm font-semibold text-gray-400 hover:text-white border border-white/10 rounded-lg hover:bg-white/5 transition-all"
+                >
+                  Clear All Filters
+                </button>
 
               </motion.div>
             )}
@@ -106,20 +172,34 @@ export default function Mobiles() {
               >
                 <AnimatePresence>
                   {filteredMobiles.map(phone => (
-                    <ProductCard key={phone.id} phone={phone} />
+                    <motion.div
+                      layout
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ duration: 0.2 }}
+                      key={phone.id}
+                    >
+                      <ProductCard phone={phone} />
+                    </motion.div>
                   ))}
                 </AnimatePresence>
               </motion.div>
             ) : (
-              <div className="text-center py-20">
-                <p className="text-red-400 text-lg">No mobiles found matching your criteria.</p>
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="text-center py-20 glass-card"
+              >
+                <FiFilter className="text-4xl text-gray-500 mx-auto mb-4" />
+                <p className="text-gray-300 text-lg">No mobiles found matching your criteria.</p>
                 <button 
-                  onClick={() => { setSearch(''); setActiveBrand('All'); }}
-                  className="mt-4 text-accent hover:underline"
+                  onClick={clearFilters}
+                  className="mt-4 text-accent hover:text-yellow-400 transition-colors font-semibold"
                 >
-                  Clear Filters
+                  Clear all filters
                 </button>
-              </div>
+              </motion.div>
             )}
           </div>
 

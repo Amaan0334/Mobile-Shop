@@ -25,12 +25,22 @@ export default function ProductCard({ phone }) {
       <div className="p-2 flex-grow flex flex-col justify-between">
         <div>
           <h3 className="text-lg sm:text-xl font-bold mb-1 truncate">{phone.name}</h3>
-          <p className="text-sm text-gray-400 mb-3 line-clamp-2">{phone.specs}</p>
+          <p className="text-xs text-gray-400 mb-2 truncate">{phone.specs}</p>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="px-2 py-1 bg-white/10 rounded-md text-[10px] font-semibold text-gray-300">
+              {phone.storage}
+            </span>
+          </div>
         </div>
-        <div className="flex justify-end items-center mt-4 border-t border-white/10 pt-3">
-          <Link to={`/product/${phone.id}`} className="px-4 py-2 rounded-xl text-sm font-semibold bg-white/10 flex items-center gap-2 group-hover:bg-accent group-hover:text-primary transition-colors">
-            View Details <FiArrowRight />
-          </Link>
+        <div>
+          <p className="text-xl font-bold text-accent mb-3">
+            Rs {phone.price.toLocaleString()}
+          </p>
+          <div className="flex justify-end items-center border-t border-white/10 pt-3">
+            <Link to={`/product/${phone.id}`} className="px-4 py-2 w-full justify-center rounded-xl text-sm font-semibold bg-white/10 flex items-center gap-2 hover:bg-accent hover:text-primary transition-colors shadow-[0_0_10px_rgba(255,255,255,0.05)] hover:shadow-[0_0_15px_rgba(245,158,11,0.5)]">
+              View Details <FiArrowRight />
+            </Link>
+          </div>
         </div>
       </div>
     </motion.div>
